@@ -1,154 +1,178 @@
 #include <stdio.h>
+#include <conio.h>
+#include <windows.h>
 
-int main() {
-    int opcao = 1;
-    int r;
-    int pontos;
+
+#define QUANT_OPTIONS 3
+
+typedef struct {
+    int id;
+    const char *answer;
+    bool isCorrect;
+} Option;
+
+typedef struct {
+    int id;
+    const char *question;
+    Option options[3];
+} Question;
+
+Question _1 = {1,"Qual é a capital de Portugal?",{
+{1, "Funchal",false},
+{2, "Lisboa",true},
+{3, "Coimbra",false}}
+};
+
+Question _2 = {1,"Qual o nome do primeiro Rei de Portugal?",{
+{1, "Dom Afonso Henriques",true},
+{2, "Dom Jõao I",false},
+{3, "Dom Luís III",false}}
+};
+
+Question _3 = {1,"Qual o nome do rio que desagua no Porto?",{
+{1, "Rio Mondego",false},
+{2, "Rio Tejo",false},
+{3, "Rio Douro",true}}
+};
+
+Question _4 = {1,"Quem descobriu o caminho maritimo para a India?",{
+{1, "Vasco da Gama",true},
+{2, "Diogo Cao",true},
+{3, "Capitão Fausto",false}}
+};
+
+Question _5 = {1,"Qual o nome do Presidente da Republica em 2026?",{
+{1, "António José Seguro",true},
+{2, "Cavaco Silva",true},
+{3, "Mrcelo Rebelo de Sousa",false}}
+};
+
+int question(int selector, Question question, int quantOptions, int points, int lives){
+while(1){
+    system("cls");
+    printf("%d pontos | %d vidas restantes\n", points, lives);
+    printf("%s\n", question.question);
+    for (int i = 0; i < quantOptions; i++)
+    {
+      printf("%s %s\n", selector == i ? ">":" ", question.options[i].answer);
+    }
     
-    // Menu de escolha //
-    while (opcao != 0) {
-        printf("\n1 - Jogar\n");
-        printf("2 - Instrucoes\n");
-        printf("0 - Sair\n");
-        printf("> ");
-        scanf("%d", &opcao);
-
-        while (opcao < 0 | opcao > 2) {
-            printf("Opcao invalida. Tentar novamente.\n");
-            printf("> ");
-            scanf("%d", &opcao);
+    int c = _getch();
+    if(c == 224){
+        c = _getch();
+        if(c == 80 && selector < 2){
+            selector ++;
+        };
+        if(c == 72 && selector > 0){
+            selector --;
         }
-        // Instruções e regras do jogo // 
-        if (opcao == 2) {
-            printf("\nResponda as perguntas e escolha das opcoes 1, 2 ou 3. Cada resposta certa vale 1 ponto erradas 0 pontos.\n");
-        }
-        
-        // Inicio do jogo //
-        if (opcao == 1) {
-            pontos = 0;
-
-        // Pergunta 1 //
-            printf("\nPergunta 1/5\n");
-            printf("\n1. Qual e a capital de Portugal?\n");
-            printf("1 - Funchal\n");
-            printf("2 - Lisboa\n");
-            printf("3 - Coimbra\n");
-            printf("Resposta (1-3):\n");
-            printf("> ");
-            scanf("%d", &r);
-// Intervalo das escolhas //
-while (r < 1 | r > 3) {
-                printf("Opcao invalida. Escolha 1, 2 ou 3:\n");
-                scanf("%d", &r);
-
+    }else{
+        if(question.options[selector].isCorrect){
+            printf("----------------------------------------------\n");
+            printf("Acertaste!! Prime qualquer tecla para continuar\n");
+            printf("----------------------------------------------\n");
+            _getch();
+            return true;
+        }else{
+            if(lives == 1){
+                printf("----------------------------------------------\n");
+                printf("Oh não! Acabaram as vidas, mais sorte para a próxima\n");
+                printf("----------------------------------------------\n");
+                _getch();
+                exit(0);
+            }else{
+                printf("----------------------------------------------\n");
+                printf("Erraste!! Prime qualquer tecla para continuar\n");
+                printf("----------------------------------------------\n");
+                _getch();
             }
-            // Resposta correta //
-            if (r == 2) {
-                printf("Upiii....Acertaste!\n");
-                pontos = pontos + 1;
-            } else {
-                printf("Upss....Resposta Errada!\n");
-
-            }
-
-        // Pergunta 2 //            
-            printf("\nPergunta 2/5\n");
-            printf("\n2. Qual o nome do primeiro Rei de Portugal?\n");
-            printf("1 - Dom Afonso Henriques\n");
-            printf("2 - Dom Joao 1\n");
-            printf("3 - Luis 3\n");
-            printf("Resposta (1-3):\n");
-            printf("> ");
-            scanf("%d", &r);
-// Intervalo das escolhas //
-while (r < 1 | r > 3) {
-                printf("Opcao invalida. Escolha 1, 2 ou 3:\n");
-                scanf("%d", &r);
-
-            }
-            // Resposta correta //
-            if (r == 1) {
-                printf("Upiii....Acertaste!\n");
-                pontos = pontos + 1;
-            } else {
-                printf("Upss....Resposta Errada!\n");
-
-            }
-
-        // Pergunta 3 //
-            printf("\nPergunta 3/5\n");
-            printf("\n3. Qual o nome do rio que desagua no Porto?\n");
-            printf("1 - Rio Mondego\n");
-            printf("2 - Rio Tejo\n");
-            printf("3 - Rio Douro\n");
-            printf("Resposta (1-3):\n");
-            printf("> ");
-            scanf("%d", &r);
-// Intervalo das escolhas //
-while (r < 1 | r > 3) {
-                printf("Opcao invalida. Escolha 1, 2 ou 3:\n");
-                scanf("%d", &r);
-
-            }
-            // Resposta correta //
-            if (r == 3) {
-                printf("Upiii....Acertaste!\n");
-                pontos = pontos + 1;
-            } else {
-                printf("Upss....Resposta Errada!\n");
-
-            }
-
-        // Pergunta 4 //
-            printf("\nPergunta 4/5\n");
-            printf("\n4. Quem descobriu o caminho maritimo para a India?\n");
-            printf("1 - Vasco da Gama\n");
-            printf("2 - Diogo Cao\n");
-            printf("3 - Capitão Fausto\n");
-            printf("Resposta (1-3):\n");
-            printf("> ");
-            scanf("%d", &r);
-// Intervalo das escolhas //
-while (r < 1 | r > 3) {
-                printf("Opcao invalida. Escolha 1, 2 ou 3:\n");
-                scanf("%d", &r);
-
-            }
-            // Resposta correta //
-            if (r == 1) {
-                printf("Upiii....Acertaste!\n");
-                pontos = pontos + 1;
-            } else {
-                printf("Upss....Resposta Errada!\n");
-
-            }
-
-        // Pergunta 5 //
-            printf("\nPergunta 5/5\n");
-            printf("\n5. Qual o nome do Presidente da Republica em 2026?\n");
-            printf("1 - António José Seguro\n");
-            printf("2 - Cavaco Silva\n");
-            printf("3 - Mrcelo Rebelo de Sousa\n");
-            printf("Resposta (1-3):\n");
-            printf("> ");
-            scanf("%d", &r);
-// Intervalo das escolhas //
-while (r < 1 | r > 3) {
-                printf("Opcao invalida. Escolha 1, 2 ou 3:\n");
-                scanf("%d", &r);
-
-            }
-            // Resposta correta //
-            if (r == 1) {
-                printf("Upiii....Acertaste!\n");
-                pontos = pontos + 1;
-            } else {
-                printf("Upss....Resposta Errada!\n");
-            }
-
-            printf("\nResultado: %d/5 respostas corretas.\n", pontos);
+            return false;
         }
     }
 
-    return 0;
 }
+}
+
+int main() {
+   SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
+int pointCounter = 0;
+int lives = 3;    
+int selector = 0;
+while(1){
+    system("cls");
+    printf("%s %s\n",selector == 0 ? ">":" ","Jogar");
+    printf("%s %s\n",selector == 1 ? ">":" ","Instruçoes");
+    printf("%s %s\n",selector == 2 ? ">":" ","Sair");
+
+     int c = _getch();
+    if(c == 224){
+        c = _getch();
+        if(c == 80 && selector < 2){
+            selector ++;
+        };
+        if(c == 72 && selector > 0){
+            selector --;
+        }
+    }else{
+        if(selector == 1){
+            system("cls");
+            printf("\nResponda as perguntas e escolha das opcoes 1, 2 ou 3. Cada resposta certa vale 1 ponto erradas 0 pontos.\n");
+            printf("Prime qualquer tecla para começares a jogar\n");
+            c = _getch();
+            break;
+        }else if(selector == 2){
+            return 0;
+        }else{
+            break;
+        }
+    }
+
+}
+
+bool question1 = question(selector,_1,QUANT_OPTIONS,pointCounter,lives);
+
+if(question1){
+    pointCounter++;
+}else{
+    lives--;
+}
+
+bool question2 = question(selector,_2,QUANT_OPTIONS,pointCounter,lives);
+
+if(question2){
+    pointCounter++;
+}else{
+    lives--;
+}
+
+bool question3 = question(selector,_3,QUANT_OPTIONS,pointCounter,lives);
+
+if(question3){
+    pointCounter++;
+}else{
+    lives--;
+}
+
+bool question4 = question(selector,_4,QUANT_OPTIONS,pointCounter,lives);
+
+if(question4){
+    pointCounter++;
+}else{
+    lives--;
+}
+
+bool question5 = question(selector,_5,QUANT_OPTIONS,pointCounter,lives);
+
+if(question5){
+    pointCounter++;
+}else{
+    lives--;
+}
+system("cls");
+printf("Muito bem!! Completaste o quizz!\n");
+printf("Pontuação: %d\n",pointCounter);
+_getch();
+}
+
