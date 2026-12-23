@@ -1,7 +1,7 @@
 Elementos do grupo:
-Ricardo Jorge Almeida Oliveira
-Gonçalo Mendes Faria
-José Henrique Sendão Matos
+Ricardo Jorge Almeida Oliveira | A
+Gonçalo Mendes Faria | A39193
+José Henrique Sendão Matos | 
 
 Comando de compilação:
 gcc -Wall -std=c11 main.c -o quiz
@@ -9,7 +9,7 @@ gcc -Wall -std=c11 main.c -o quiz
 
 Testes:
 ____________________________________________________________________________________ 
-| Pergunta:                      |  Input: | Resultado Esperado:|  Resultado Obtido:|
+| Pergunta:                      |  Input: | Resultado Esperado:| Resultado Obtido: |
 |                                |         |                    |                   |
 |________________________________|_________|____________________|___________________|
 |Qual é a capital de Portugal?   |  1      | Errado  -1 vida    | Errado -1 vida    |

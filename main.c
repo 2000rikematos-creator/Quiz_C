@@ -26,7 +26,7 @@ Question _1 = {1,"Qual é a capital de Portugal?",{
 
 Question _2 = {2,"Qual o nome do primeiro Rei de Portugal?",{
 {1, "Dom Afonso Henriques",true},
-{2, "Dom Jõao I",false},
+{2, "Dom João I",false},
 {3, "Dom Luís III",false}}
 };
 
@@ -36,22 +36,22 @@ Question _3 = {3,"Qual o nome do rio que desagua no Porto?",{
 {3, "Rio Douro",true}}
 };
 
-Question _4 = {4,"Quem descobriu o caminho maritimo para a India?",{
+Question _4 = {4,"Quem descobriu o caminho marítimo para a Índia?",{
 {1, "Vasco da Gama",true},
-{2, "Diogo Cao",false},
+{2, "Diogo Cão",false},
 {3, "Capitão Fausto",false}}
 };
 
 Question _5 = {5,"Qual o nome do Presidente da Republica em 2026?",{
 {1, "António José Seguro",true},
 {2, "Cavaco Silva",false},
-{3, "Mrcelo Rebelo de Sousa",false}}
+{3, "Marcelo Rebelo de Sousa",false}}
 };
 
 void noMoreLives(){
     system("cls");
         printf("----------------------------------------------------------------------\n");
-        printf("Oh não!! Acabaram as vidas, prime qualquer tecla para voltar ao ínicio\n");
+        printf("Oh não, acabaram as vidas! Prime qualquer tecla para voltar ao início.\n");
         printf("----------------------------------------------------------------------\n");
         _getch();
 
@@ -91,7 +91,7 @@ while(1){
 
 if(question.options[selector].isCorrect){
     printf("-----------------------------------------------\n");
-    printf("Acertaste!! Prime qualquer tecla para continuar\n");
+    printf("Acertaste!! Prime qualquer tecla para continuar.\n");
     printf("-----------------------------------------------\n");
     _getch();
     *points = *points + 1;
@@ -100,7 +100,7 @@ if(question.options[selector].isCorrect){
     {
         if(question.options[i].isCorrect){
             printf("---------------------------------------------\n");
-        printf("Erraste!! A resposta certa era %s! Prime qualquer tecla para continuar\n",question.options[i].answer);
+        printf("Erraste!! A resposta certa era %s! Prime qualquer tecla para continuar.\n",question.options[i].answer);
         printf("---------------------------------------------\n");
         }
     }
@@ -112,8 +112,8 @@ if(question.options[selector].isCorrect){
 
 void showInstructions(){
  system("cls");
-            printf("Responda as perguntas e escolha das opcoes 1, 2 ou 3. Cada resposta certa vale 1 ponto erradas 0 pontos, se ficares sem vidas perdes.\n");
-            printf("Prime qualquer tecla para começares a jogar\n");
+            printf("Responde ás perguntas e escolhe uma das opções <1, 2 ou 3>. Cada respostas certas valem 1 pontos e respostas erradas valem 0 pontos. Se ficares sem vidas perdes.\n");
+            printf("Prime qualquer tecla para começares a jogar.\n");
             _getch();
 }
 
@@ -133,7 +133,7 @@ while(1){
     printf("---------------------------------------------\n");
     printf("%s %s %s\n",selector == 0 ? ">":" ","Jogar", selector == 0 ? "<":" ");
     printf("---------------------------------------------\n");
-    printf("%s %s %s\n",selector == 1 ? ">":" ","Instruçoes",selector == 1 ? "<":" ");
+    printf("%s %s %s\n",selector == 1 ? ">":" ","Instruções",selector == 1 ? "<":" ");
     printf("---------------------------------------------\n");
     printf("%s %s %s\n",selector == 2 ? ">":" ","Sair",selector == 2 ? "<":" ");
     printf("---------------------------------------------\n");
@@ -177,11 +177,10 @@ if(lives == 0){noMoreLives();break;}
 
 
 system("cls");
-printf("Muito bem!! Completaste o quizz!\n");
+printf("Muito bem!! Completaste o quiz!\n");
 printf("Pontuação: %d\n",pointCounter);
-printf("Prime qualquer tecla para voltar ao menu inicial");
+printf("Prime qualquer tecla para voltar ao menu inicial.");
 _getch();
 }
 }
 }
-
